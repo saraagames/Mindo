@@ -1,0 +1,73 @@
+/* Large screens leave the board proportional and give match controls their own space. */
+@media (min-width: 721px) {
+  html[data-tablet-game] {
+    --board-budget: max(320px, calc(100dvh - 288px));
+    --match-width: min(100%, 1000px, calc(var(--board-budget) + 32px));
+  }
+  :is([data-tablet-game="classic"], [data-tablet-game="chess"], [data-tablet-game="snakes"]) main:has(#match:not([hidden])),
+  [data-tablet-game="ludo"] #gameScreen:not([hidden]) {
+    width: var(--match-width);
+    max-width: none;
+    margin-inline: auto;
+  }
+  [data-tablet-game="ludo"] #gameScreen .arena {
+    max-width: none;
+  }
+  [data-tablet-game="gotix18"] #board-box.board-container {
+    width: min(100%, 780px, max(290px, calc((100dvh - 130px) / 1.1)));
+    max-width: none;
+  }
+}
+@media (min-width: 721px) and (orientation: landscape) {
+  html[data-tablet-game] {
+    --board-budget: max(265px, calc(100dvh - 132px));
+    --match-width: min(100%, 1280px);
+    --side-width: clamp(190px, 31vw, 310px);
+  }
+  :is([data-tablet-game="classic"], [data-tablet-game="chess"], [data-tablet-game="snakes"]) #match:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, min(var(--board-budget), 67%)) minmax(0, var(--side-width));
+    grid-template-rows: repeat(10, max-content);
+    justify-content: center;
+    align-items: start;
+    gap: 6px clamp(12px, 3vw, 38px);
+  }
+  :is([data-tablet-game="classic"], [data-tablet-game="chess"], [data-tablet-game="snakes"]) #match > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  [data-tablet-game="classic"] #match > #board,
+  [data-tablet-game="chess"] #match > .board-frame,
+  [data-tablet-game="snakes"] #match > .frame {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  [data-tablet-game="classic"] main > h1 { margin-block: 3px 8px; }
+  [data-tablet-game="classic"] main:has(#match:not([hidden])) > #game-logo {
+    width: auto;
+    height: 48px;
+    margin-block: 3px 8px;
+  }
+  [data-tablet-game="classic"] #match > :is(#throw-area, #dice) { padding-top: 5px; }
+  [data-tablet-game="chess"] { --board-budget: max(265px, calc(100dvh - 98px)); }
+  [data-tablet-game="snakes"] { --board-budget: max(265px, calc(100dvh - 98px)); }
+  [data-tablet-game="ludo"] { --board-budget: max(265px, calc(100dvh - 154px)); }
+  [data-tablet-game="ludo"] #gameScreen .arena {
+    grid-template-columns: minmax(0, min(var(--board-budget), 60%)) repeat(2, minmax(0, min(19%, 190px)));
+    grid-template-rows: repeat(2, max-content);
+    justify-content: center;
+    align-items: start;
+    column-gap: clamp(7px, 1.4vw, 18px);
+  }
+  [data-tablet-game="ludo"] #gameScreen .arena .board-wrap { grid-column: 1; grid-row: 1 / span 2; }
+  [data-tablet-game="ludo"] #gameScreen .arena #corner0 { grid-column: 2; grid-row: 1; }
+  [data-tablet-game="ludo"] #gameScreen .arena #corner1 { grid-column: 3; grid-row: 1; }
+  [data-tablet-game="ludo"] #gameScreen .arena #corner3 { grid-column: 2; grid-row: 2; }
+  [data-tablet-game="ludo"] #gameScreen .arena #corner2 { grid-column: 3; grid-row: 2; }
+  [data-tablet-game="ludo"] #gameScreen .arena:has(.corner.bot) #corner0 { grid-column: 2; grid-row: 2; }
+  [data-tablet-game="ludo"] #gameScreen .arena:has(.corner.bot) #corner2 { grid-column: 3; grid-row: 1; }
+  [data-tablet-game="ludo"] #gameScreen .arena .corner { margin-block: 2px; }
+}

@@ -1,0 +1,78 @@
+{
+  "games": [
+    {
+      "id": "gotix18",
+      "name": "Mindo: 18 Goti",
+      "subtitle": "Strategy",
+      "path": "games/gotix18/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/18.webp"
+    },
+    {
+      "id": "ludo",
+      "name": "Mindo Ludo",
+      "subtitle": "Dice & Race",
+      "path": "games/ludo/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/ludo.webp"
+    },
+    {
+      "id": "snakes-ladders",
+      "name": "Mindo Saanp Seedhi",
+      "subtitle": "Luck & Adventure",
+      "path": "games/snakes-ladders/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/snake.webp"
+    },
+    {
+      "id": "chess",
+      "name": "Mindo Chess",
+      "subtitle": "Royal Strategy",
+      "path": "games/chess/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/chess.webp"
+    },
+    {
+      "id": "bagh-bakri",
+      "name": "Mindo: Tiger & Sheep",
+      "subtitle": "Hunt & Trap",
+      "path": "games/bagh-bakri/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/bagh-bakri.webp"
+    },
+    {
+      "id": "chauka-bara",
+      "name": "Mindo Chauka Barah",
+      "subtitle": "3 & 9 Goti",
+      "path": "games/chauka-bara/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/chauka-barah.webp"
+    },
+    {
+      "id": "mens-morris",
+      "name": "Mindo Men’s Morris",
+      "subtitle": "3 & 9 pieces",
+      "path": "games/mens-morris/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/mens-morris.webp",
+      "variants": [
+        {
+          "id": "three-mens-morris",
+          "name": "Three Men’s Morris"
+        },
+        {
+          "id": "nine-mens-morris",
+          "name": "Nine Men’s Morris"
+        }
+      ]
+    },
+    {
+      "id": "chausar",
+      "name": "Mindo Chausar",
+      "subtitle": "Team Race",
+      "path": "games/chausar/index.html",
+      "status": "available",
+      "artwork": "assets/game-art/chausar.png"
+    }
+  ]
+}

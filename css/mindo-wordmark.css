@@ -1,0 +1,143 @@
+.brand img.mindo-dashboard-mark {
+  width: clamp(116px, 39vw, 174px);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+.mindo-game-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  min-width: 0;
+}
+.mindo-game-heading .mindo-game-mark,
+img.mindo-compact-mark {
+  display: inline-block;
+  width: clamp(58px, 21vw, 94px);
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+.mindo-game-heading span { min-width: 0; }
+.lobby-hero .mindo-game-mark,
+.royal-title .mindo-game-mark { width: clamp(90px, 29vw, 140px); }
+.mindo-match-welcome img.mindo-welcome-brand {
+  width: clamp(90px, 29vw, 150px);
+  height: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+  animation: none;
+}
+.mindo-match-welcome img.mindo-welcome-art {
+  max-height: 48dvh;
+  object-fit: contain;
+}
+
+/* Shared lettering for the labels paired with the MINDO wordmark. */
+body .mindo-game-heading > span,
+body .mindo-match-welcome .mindo-welcome-title {
+  color: #b9d6ff;
+  font-family: system-ui, sans-serif;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  -webkit-text-stroke: .35px #ffd17a;
+  text-shadow: 0 1px 0 #163467, 0 2px 3px #020818;
+}
+body .mindo-match-welcome .mindo-welcome-title {
+  font-size: clamp(27px, 7vw, 52px);
+}
+
+.royal-logo-wrap.goti-lobby-art {
+  width: min(66vw, 230px, 40dvh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  animation: none;
+}
+.goti-lobby-art img,
+.ludo-hero .ludo-art img,
+.lobby-hero .ludo-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#lobby .ludo-art {
+  width: min(72vw, 300px, 43dvh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #b58d51;
+  border-radius: 14px;
+}
+#mindo-language { color: #fff5df; background: #17243d; padding: .4em .6em; border-radius: .45em; }
+
+.shell > .header {
+  box-sizing: border-box;
+  min-height: 56px;
+  padding-block: 6px;
+}
+.header .brand {
+  min-width: 0;
+  max-width: calc(100% - 54px);
+  overflow: hidden;
+}
+.header .brand img.mindo-dashboard-mark {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 43px;
+}
+#home .arena-updates {
+  min-height: 0;
+  max-height: none;
+  padding-block: 7px;
+}
+#home .arena-updates .news-heading { display: flex; }
+#home .arena-updates .player-strip {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 7px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+#home .arena-updates .player-greeting {
+  font-size: clamp(15px, 2.5dvh, 20px);
+  color: #fff1d5;
+}
+#arena-pause {
+  border: 0;
+  padding: 3px 7px;
+  background: none;
+  color: var(--gold);
+  cursor: pointer;
+}
+@font-face {
+  font-family: "Arena Inter";
+  src: url("../games/gotix18/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+.arena-viewport { overflow: hidden; margin-top: 3px; }
+.arena-slide {
+  width: 100%;
+}
+#arena-message {
+  display: block;
+  min-height: 3.1em;
+  color: #fff1d5;
+  font-family: "DM Sans", "Arena Inter", system-ui, sans-serif;
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#arena-message:lang(hi) {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, "Arena Inter", system-ui, sans-serif;
+  line-height: 1.65;
+}

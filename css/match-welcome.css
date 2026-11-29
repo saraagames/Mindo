@@ -1,0 +1,61 @@
+.mindo-match-welcome {
+  --mindo-welcome-duration: 2200ms;
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(8px, 2dvh, 21px);
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 43%, var(--mindo-welcome-accent), #080c20 77%);
+  color: #ffe2a2;
+  text-align: center;
+  animation: mindo-welcome-exit var(--mindo-welcome-duration) ease both;
+}
+.mindo-match-welcome[hidden] { display: none; }
+.mindo-match-welcome .mindo-welcome-brand {
+  display: block;
+  width: min(62vw, 280px);
+  height: auto;
+  max-height: 15dvh;
+  object-fit: contain;
+  animation: mindo-welcome-reveal 380ms ease-out both;
+}
+.mindo-match-welcome .mindo-welcome-title {
+  margin: 0;
+  color: #ffe2a2;
+  font: 800 clamp(24px, min(7vw, 8dvh), 54px)/1.12 Georgia, serif;
+  text-shadow: 0 3px 12px #000a;
+  animation: mindo-welcome-reveal 380ms ease-out 320ms both;
+}
+.mindo-match-welcome .mindo-welcome-art {
+  display: block;
+  align-self: start;
+  width: min(100%, 570px);
+  height: 100%;
+  min-height: 0;
+  max-height: 65dvh;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(0 15px 22px #0008);
+  animation: mindo-welcome-reveal 490ms ease-out 660ms both;
+}
+@keyframes mindo-welcome-reveal {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mindo-welcome-exit {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mindo-match-welcome, .mindo-match-welcome .mindo-welcome-brand,
+  .mindo-match-welcome .mindo-welcome-title, .mindo-match-welcome .mindo-welcome-art {
+    animation: none;
+  }
+}
+
