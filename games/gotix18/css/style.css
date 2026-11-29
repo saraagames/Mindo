@@ -1,0 +1,427 @@
+body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        .font-yatra { font-family: 'Yatra One', cursive; }
+        .font-teko { font-family: 'Teko', sans-serif; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        /* Responsive board: preserve intrinsic canvas coordinates and hit testing */
+        .board-container {
+            position: relative;
+            width: min(100%, 500px, calc((100dvh - 210px) / 1.1));
+            max-width: 500px;
+            max-height: none;
+            aspect-ratio: 1 / 1.1;
+            margin: 0 auto;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            touch-action: none;
+            cursor: pointer;
+            border-radius: 1.25rem;
+        }
+        @media (max-height: 560px) {
+            .board-container { width: min(100%, 500px); }
+        }
+
+        .active-press:active {
+            transform: scale(0.95);
+        }
+        @keyframes floatText {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-35px) scale(1.4); }
+        }
+        .floating-capture-text {
+            position: absolute;
+            pointer-events: none;
+            font-family: 'Teko', sans-serif;
+            font-weight: 700;
+            color: #ef4444;
+            text-shadow: 0 0 8px rgba(0,0,0,0.9), 0 0 12px rgba(239,68,68,0.8);
+            animation: floatText 0.9s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+            z-index: 40;
+        }
+
+        /* Toast Notifications Styling */
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            15% { opacity: 1; transform: translateY(0) scale(1); }
+            85% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-15px) scale(0.95); }
+        }
+        .chat-toast {
+            animation: toastSlide 3.8s ease-in-out forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(217, 119, 6, 0.5);
+            border-radius: 4px;
+        }
+
+
+/* GOTIX 18 — Royal Dark Home. Scoped to modal only; gameplay unaffected. */
+.royal-home{background:radial-gradient(ellipse at 50% 16%,#233d65 0%,#0b1731 46%,#050b1b 100%);overflow-y:auto;overscroll-behavior:contain;color:#fff}
+.royal-home::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(45deg,transparent 48%,#d3ad6c 49%,#d3ad6c 50%,transparent 51%),linear-gradient(-45deg,transparent 48%,#d3ad6c 49%,#d3ad6c 50%,transparent 51%);background-size:110px 110px;mask-image:linear-gradient(to bottom,transparent,#000 40%,transparent)}
+.royal-shell{border:1px solid rgba(235,190,103,.34);border-radius:27px;background:linear-gradient(165deg,rgba(22,42,76,.96),rgba(8,20,43,.98) 62%,rgba(8,18,37,.98));box-shadow:0 18px 60px #0008, inset 0 1px #fff1;padding:clamp(15px,3vh,24px);max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6e5736 transparent}
+.royal-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.royal-profile{display:flex;align-items:center;gap:9px;min-width:0;text-align:left}
+.royal-avatar{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;color:#f4cc83;background:#293d5e;border:1px solid #a7874a80}
+.royal-profile-info{display:flex;flex-direction:column;min-width:0}
+.royal-player{font-size:12px;font-weight:800;color:#f6ead3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:155px}
+.royal-profile-sub{font-size:9px;letter-spacing:1px;color:#b6c4d8}
+.royal-wallet{font-size:11px;white-space:nowrap;padding:10px 11px;border-radius:99px;background:#273752;border:1px solid #b9985b80;color:#f8d28b;font-weight:800}
+.royal-wallet i{margin-right:3px}
+.royal-brand{text-align:center;padding:clamp(12px,2.4vh,22px) 0 clamp(12px,2.4vh,20px)}
+.royal-overline{font-size:9px;letter-spacing:2px;color:#c8a96e;font-weight:800}
+.royal-logo-wrap{width:clamp(82px,15vh,128px);height:clamp(82px,15vh,128px);margin:9px auto 6px;border-radius:24px;display:grid;place-items:center;background:radial-gradient(circle,#314969,#111f39 75%);border:1px solid #a9875180;box-shadow:0 9px 32px #0007}
+.royal-logo{width:100%;height:100%;object-fit:contain;border-radius:22px}
+.royal-title{font-family:'Yatra One',Georgia,serif;font-size:clamp(27px,5.5vh,42px);line-height:1.1;letter-spacing:1px;color:#f8d38a;text-shadow:0 2px 12px #b48c4e50}
+.royal-title span{color:#fff0c4}
+.royal-subtitle{font-size:11px;color:#c7d2e2;margin-top:5px}
+.royal-mode-stack{display:grid;gap:11px}
+.royal-action{transition:transform .14s,filter .14s;cursor:pointer}
+.royal-action:active{transform:scale(.975)}
+.royal-online{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:16px;border-radius:17px;background:linear-gradient(120deg,#f5d58c,#d7a54e 65%,#b47b2c);color:#18243b;border:1px solid #ffe6ae;box-shadow:0 6px 0 #77511f80,0 11px 25px #0005}
+.royal-mode-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#14284b;color:#f5d58c;font-size:19px;flex:none}
+.royal-mode-copy{display:flex;flex-direction:column;min-width:0;flex:1}
+.royal-mode-copy strong{font-size:15px;font-weight:900}
+.royal-mode-copy small{font-size:10px;font-weight:600;opacity:.8;margin-top:2px}
+.royal-arrow{font-size:15px}
+.royal-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.royal-ai-panel{min-width:0;border-radius:16px;background:#203251;border:1px solid #51617a;overflow:hidden}
+.royal-secondary{width:100%;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;background:#203251;color:#f7f1e7;border:1px solid #51617a;padding:10px 5px}
+.royal-ai-panel .royal-secondary{border:none;border-radius:0;min-height:83px;padding-bottom:0}
+.royal-secondary-icon{font-size:23px;color:#edc879;margin-bottom:3px}
+.royal-secondary strong{font-size:12px;font-weight:850;text-align:center}
+.royal-secondary small{font-size:9px;color:#b4c4d9;text-align:center}
+.royal-difficulty{display:flex;justify-content:center;gap:3px;padding:6px}
+.royal-difficulty .btn-diff-choice{padding:5px 6px;font-size:9px;border:1px solid #6c7b92;border-radius:7px;background:#122440;color:#dce5f2;flex:1}
+.royal-difficulty .btn-diff-choice.bg-amber-600{background:#d6a64d!important;border-color:#f5d58c!important;color:#152640!important}
+.royal-footer{margin-top:15px}
+.royal-lang{display:flex;align-items:center;justify-content:center;gap:7px}
+.royal-lang span{font-size:10px;color:#b5c5dc;margin-right:5px}
+.royal-lang button{font-size:10px;font-weight:800;color:#e9d4ab;background:#233653;border:1px solid #5b6b81;border-radius:9px;padding:6px 11px}
+.royal-lang button.bg-amber-600{background:#d4a651!important;color:#16243d!important;border-color:#f3d58b!important}
+.royal-footer-note{text-align:center;margin-top:13px;color:#7e92b1;font-size:9px;letter-spacing:1.4px}
+.royal-footer-note span{color:#d8ad64;padding:0 6px}
+@media(max-height:670px){.royal-shell{padding:13px}.royal-brand{padding:9px 0}.royal-logo-wrap{width:74px;height:74px}.royal-secondary{min-height:88px}.royal-ai-panel .royal-secondary{min-height:67px}.royal-online{padding:11px}.royal-footer{margin-top:9px}}
+
+/* Royal Battle motion — CSS-only, no timers, no Firebase/gameplay changes. */
+.royal-brand{position:relative;isolation:isolate}
+.royal-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.royal-sparkles span{position:absolute;color:#f7d48a;font-size:16px;opacity:0;animation:royalTwinkle 4.5s ease-in-out infinite}
+.royal-sparkles span:nth-child(1){left:8%;top:25%;animation-delay:.2s}
+.royal-sparkles span:nth-child(2){left:88%;top:15%;animation-delay:1.2s;font-size:22px}
+.royal-sparkles span:nth-child(3){left:20%;top:74%;animation-delay:2.2s;font-size:11px}
+.royal-sparkles span:nth-child(4){left:78%;top:78%;animation-delay:3.1s}
+.royal-sparkles span:nth-child(5){left:50%;top:6%;animation-delay:1.8s;font-size:9px}
+.royal-logo-wrap{position:relative;animation:royalLogoEntrance .9s cubic-bezier(.2,.8,.2,1) both,royalLogoFloat 5s ease-in-out 1s infinite;will-change:transform}
+.royal-logo-halo{position:absolute;inset:-8px;border:1px solid #e8c37988;border-radius:29px;box-shadow:0 0 24px #c99c4a45;animation:royalHalo 3.2s ease-in-out infinite;pointer-events:none}
+.royal-title{animation:royalTitleEntrance .8s ease-out .25s both}
+.royal-battle{display:flex;justify-content:center;align-items:center;gap:8px;height:19px;margin:4px auto 2px}
+.royal-piece{display:block;width:13px;height:13px;border-radius:50%;box-shadow:inset -3px -3px 3px #0006,0 0 7px currentColor;animation:royalPieceMove 3s ease-in-out infinite alternate}
+.royal-piece-red{background:#e34b50;color:#e34b50}
+.royal-piece-blue{background:#2a9fe2;color:#2a9fe2;animation-direction:alternate-reverse}
+.royal-battle-line{height:1px;width:26px;background:linear-gradient(90deg,transparent,#d8ad64,transparent)}
+.royal-battle-star{color:#f7d48a;font-size:17px;animation:royalStarPulse 2s ease-in-out infinite}
+.royal-online{position:relative;overflow:hidden}
+.royal-online::after{content:"";position:absolute;top:-60%;left:-70%;width:35%;height:220%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(25deg);animation:royalButtonShine 5.5s ease-in-out 2s infinite;pointer-events:none}
+.royal-shell{animation:royalShellEnter .5s ease-out both}
+@keyframes royalShellEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes royalLogoEntrance{from{opacity:0;transform:translateY(12px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes royalLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes royalTitleEntrance{from{opacity:0;letter-spacing:5px}to{opacity:1;letter-spacing:1px}}
+@keyframes royalHalo{0%,100%{opacity:.45;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes royalTwinkle{0%,100%{opacity:0;transform:scale(.5)}40%,60%{opacity:.85;transform:scale(1.1)}}
+@keyframes royalPieceMove{0%,25%{transform:translateX(0)}70%,100%{transform:translateX(10px)}}
+@keyframes royalStarPulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes royalButtonShine{0%,72%{left:-70%}100%{left:150%}}
+@media(prefers-reduced-motion:reduce){.royal-home *, .royal-home *::before,.royal-home *::after{animation:none!important;transition:none!important}}
+
+/* Royal board presentation: no node coordinates, edges, or game rules changed. */
+#board-box.royal-game-board{background:radial-gradient(ellipse at 50% 43%,#1d3652 0%,#14273e 68%,#0d1b2b 100%)!important;border:2px solid #ddb978!important;box-shadow:0 0 0 3px #1a2c47,0 0 20px #d5a75b55,inset 0 0 25px #050b20!important;isolation:isolate}
+#board-box.royal-game-board::before{content:"";position:absolute;inset:3px;z-index:0;border-radius:19px;pointer-events:none;border:1px solid #f6d99955;box-shadow:inset 0 0 22px #f2cc6630;animation:royalBoardAura 5s ease-in-out infinite}
+#board-box.royal-game-board canvas{position:relative;z-index:1}
+#board-box.royal-game-board #floating-effects-layer{z-index:2}
+#board-box.royal-game-board .floating-capture-text{font-weight:900!important;color:#ffe4a2!important;text-shadow:0 0 9px #f9b34d,0 2px 4px #000!important;animation:royalCapturePop .9s ease-out forwards}
+@keyframes royalBoardAura{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes royalCapturePop{0%{transform:translateY(6px) scale(.7);opacity:0}20%{transform:translateY(-8px) scale(1.25);opacity:1}100%{transform:translateY(-35px) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){#board-box.royal-game-board::before,#board-box.royal-game-board .floating-capture-text{animation:none!important}}
+
+/* GOTIX 18: player perspective, unobtrusive alerts and urgent countdown */
+#gotix-scoreboard{display:flex!important;flex-direction:column!important;}
+#gotix-scoreboard > div{width:100%;min-height:47px;}
+#gotix-scoreboard .gotix-my-card{box-shadow:0 0 0 1px rgba(236,193,109,.5),0 0 14px rgba(236,193,109,.18);}
+.gotix-turn-banner{position:relative;text-align:center;min-height:0;font-size:0;pointer-events:none;color:#f8d98a;font-weight:900;letter-spacing:.08em;text-shadow:0 0 12px #ad742a;}
+.gotix-alert-pop{animation:gotixTurnNotice 1.9s ease-out both;}
+@keyframes gotixTurnNotice{0%{font-size:0;max-height:0;opacity:0;transform:scale(.85)}15%{font-size:15px;max-height:30px;opacity:1;transform:scale(1.08)}65%{font-size:15px;max-height:30px;opacity:1;transform:scale(1)}100%{font-size:0;max-height:0;opacity:0;transform:scale(.95)}}
+.gotix-warning-row{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:32rem;min-height:16px;font-size:11px;color:#dfbb75;}
+#gotix-countdown-warning{color:#f4b84e;font-weight:900;animation:gotixWarningPulse .65s ease-in-out infinite alternate;}
+#gotix-countdown-warning.gotix-countdown-urgent{color:#fb6262;font-size:15px;}
+@keyframes gotixWarningPulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.09);opacity:1}}
+@media(prefers-reduced-motion:reduce){.gotix-alert-pop,#gotix-countdown-warning{animation:none!important;}}
+
+/* GOTIX 18 compact playing screen: board remains untouched. */
+#gotix-opponent-slot,#gotix-self-slot{display:block;width:100%;margin:3px auto;}
+.gotix-player-slot > div{min-height:40px;padding:5px 10px!important;border-radius:13px!important;background:#152b4a!important;color:#f8d98a!important;}
+.gotix-player-slot #lbl-p1-name,.gotix-player-slot #lbl-p2-name{color:#f5e5be!important;max-width:165px!important;}
+.gotix-player-slot #lost-p1,.gotix-player-slot #lost-p2{color:#a8bbd4!important;}
+.gotix-player-slot #count-p1,.gotix-player-slot #count-p2{font-size:23px!important;}
+#board-box{margin-top:2px!important;margin-bottom:2px!important;}
+header{position:relative;min-height:42px!important;padding:4px 10px!important;background:#102543!important;border-color:#b68d4d!important;}
+header #txt-app-title{font-size:15px!important;color:#f1cb7a!important;}
+header #txt-app-subtitle{display:none!important;}
+#gotix-more-options{position:absolute;right:43px;top:42px;z-index:40;max-width:210px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:9px;background:#102543;border:1px solid #c49b54;border-radius:12px;box-shadow:0 8px 24px #0008;}
+#gotix-more-options.hidden{display:none!important;}
+#gotix-more-options button{background:#263e5d!important;border-color:#526683!important;color:#f0d395!important;}
+#gotix-scoreboard{display:none!important;}
+#inline-chat-bar{max-width:32rem;}
+
+/* Minimal gameplay HUD and collapsible online chat */
+#txt-app-title{display:none!important}
+#gotix-chat-wrap{margin-top:5px}
+.gotix-chat-toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:#142a48;color:#f1d18a;border:1px solid #b78f4e;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700}
+.gotix-chat-unread{background:#d04d51;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px}
+.gotix-chat-panel{background:#12243d;border:1px solid #b78f4e;border-radius:12px;margin-top:5px;padding:8px}
+.gotix-chat-history{max-height:125px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.gotix-chat-message{background:#233c5b;color:#e5ebf5;border-radius:8px;padding:5px 8px;font-size:11px;display:flex;gap:7px;overflow-wrap:anywhere}
+.gotix-chat-message strong{color:#f1cf88;flex-shrink:0}
+.gotix-chat-message.mine{background:#354b53}
+.gotix-chat-quick{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.gotix-chat-quick button{border:1px solid #bd9858;color:#e7d0a3;border-radius:8px;padding:5px 8px;font-size:11px}
+#inline-chat-bar{margin-top:5px!important}
+
+/* v6: Home settings entry */
+.gotix-home-settings{width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(224,184,103,.6);border-radius:12px;background:rgba(11,23,51,.7);color:#eac47a;cursor:pointer}
+.gotix-home-settings:active{transform:scale(.96)}
+
+/* v9: avoid continuous GPU compositing and glow while the board is in use. */
+#board-box.royal-game-board::before{animation:none!important;box-shadow:none!important}
+#board-box.royal-game-board{box-shadow:0 0 0 2px #1a2c47!important}
+#board-box.royal-game-board canvas{touch-action:none}
+
+/* v15: Turn notice floats over board; never changes document height. */
+#board-box{position:relative!important;isolation:isolate;}
+#board-box #gotix-turn-alert.gotix-turn-banner{
+ position:absolute!important;left:50%;bottom:12%;top:auto;z-index:25;
+ width:max-content;max-width:88%;min-height:0!important;max-height:none!important;
+ padding:10px 19px;border:1.5px solid #f4d28c;border-radius:999px;
+ background:rgba(9,25,52,.96);color:#fff5d8!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 18px rgba(243,184,79,.3);
+ font-size:16px!important;font-weight:900;letter-spacing:.035em;line-height:1.3;
+ text-shadow:0 1px 3px #000;opacity:0;visibility:hidden;
+ transform:translate(-50%,30px);pointer-events:none;white-space:normal;text-align:center;
+}
+#board-box #gotix-turn-alert.gotix-alert-pop{visibility:visible;animation:gotixTurnOverlay 2s ease-in-out both!important;}
+@keyframes gotixTurnOverlay{
+ 0%{opacity:0;transform:translate(-50%,34px) scale(.94)}
+ 19%{opacity:1;transform:translate(-50%,0) scale(1.02)}
+ 66%{opacity:1;transform:translate(-50%,-9px) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-34px) scale(.98);visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){#board-box #gotix-turn-alert.gotix-alert-pop{animation:gotixTurnOverlayReduced 2s linear both!important;}@keyframes gotixTurnOverlayReduced{0%,100%{opacity:0}15%,75%{opacity:1}}}
+
+/* v19.1 home exit action */
+.gotix-home-exit{color:#f8c6ba;border-color:rgba(248,165,149,.55)}
+.royal-topbar{gap:6px}
+.royal-wallet{white-space:nowrap}
+
+/* v19.2.2 compact HUD: keep connection, timeouts, timer and chat on player rows. */
+.gotix-player-slot > div{gap:5px;min-width:0;min-height:37px!important;padding:4px 7px!important}
+.gotix-player-slot > div > div:first-child{min-width:0;flex:1 1 auto;gap:5px!important}
+.gotix-player-slot > div > div:first-child > div:nth-child(2){min-width:0}
+.gotix-player-slot #lbl-p1-name,.gotix-player-slot #lbl-p2-name{max-width:clamp(60px,23vw,145px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gotix-player-slot > div > div:nth-child(2){flex:0 0 auto;gap:4px!important}
+.gotix-player-slot #count-p1,.gotix-player-slot #count-p2{font-size:19px!important}
+.gotix-meta{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#f4d899;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gotix-meta.hidden,.gotix-clock.hidden{display:none!important}
+.gotix-net{font-size:11px;line-height:1}
+.gotix-net-local{color:#69d8a1}.gotix-net-offline{color:#ff7676}.gotix-net-unknown{color:#9baabd}
+.gotix-timeouts{font-weight:700}.gotix-clock{font-weight:800;color:#fff1ba}
+.gotix-clock-urgent{color:#ff8484}
+.gotix-chat-in-card{flex:0 0 auto!important;width:31px!important;height:29px!important;min-width:31px;min-height:29px;padding:0!important;margin-left:3px;border-radius:8px!important;gap:1px!important;font-size:12px!important}
+.gotix-chat-in-card #gotix-chat-label,.gotix-chat-in-card .fa-chevron-down{display:none!important}
+.gotix-chat-in-card .gotix-chat-unread{position:absolute;transform:translate(12px,-12px);font-size:9px;padding:0 3px}
+#gotix-chat-wrap{margin-top:0!important}
+.gotix-warning-row.hidden{display:none!important}
+.gotix-online-status-hidden{display:none!important}
+@media(max-width:370px){.gotix-meta{gap:3px;font-size:9px}.gotix-player-slot > div{padding:4px 5px!important}.gotix-chat-in-card{width:27px!important;min-width:27px}}
+
+/* Step 3: compact home and computer difficulty dialog */
+.gotix-difficulty-card{background:linear-gradient(160deg,#172d50,#0c1830);color:#fff}
+#modal-difficulty .btn-diff-choice{display:block;width:100%;text-align:left;padding:12px 16px;border:1px solid #526582;border-radius:12px;background:#243957;color:#f5f7fc;font-weight:700;transition:background .15s,border-color .15s}
+#modal-difficulty .btn-diff-choice.gotix-diff-selected{background:#725421;border:2px solid #f1c766;color:#fff}
+.royal-ai-panel .royal-secondary{padding-bottom:12px;min-height:88px}
+
+/* v19.2.4 — Layout-only update, based on last confirmed working Step 3.
+   No HTML IDs, JavaScript, Firebase, board topology or input mapping changed. */
+/* Home: full-viewport navy/gold frame, not a centered floating card. */
+#modal-start-menu.royal-home {
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    min-height: 100dvh;
+}
+#modal-start-menu > .royal-shell {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100dvh;
+    height: auto;
+    max-height: none !important;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(8px, 1.5dvh, 16px);
+    padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+}
+#modal-start-menu .royal-brand { padding: clamp(8px, 1.8dvh, 18px) 0; }
+#modal-start-menu .royal-mode-stack { width: 100%; max-width: 460px; margin-inline: auto; }
+#modal-start-menu .royal-footer { margin-top: 0; padding-bottom: 2px; }
+/* Gameplay: remove the old justify-between distribution that stranded space
+   above/below the board after the HUD rows were removed. */
+#app-body {
+    justify-content: flex-start !important;
+    gap: 3px;
+    min-height: 100dvh;
+    padding-top: max(5px, env(safe-area-inset-top));
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+}
+#app-body > header { margin-bottom: 1px !important; flex-shrink: 0; }
+#gotix-opponent-slot, #gotix-self-slot { margin: 1px auto !important; flex-shrink: 0; }
+#board-box.board-container {
+    width: min(100%, 500px, max(0px, calc((100dvh - 162px) / 1.1)));
+    max-width: 500px;
+    flex: 0 0 auto;
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+}
+/* Avoid forcing the board beyond the available height on short screens. */
+@media (max-height: 560px) {
+    #board-box.board-container { width: min(100%, 500px, max(0px, calc((100dvh - 156px) / 1.1))); }
+    #modal-start-menu > .royal-shell { justify-content: flex-start; }
+}
+@media (min-width: 650px) {
+    #modal-start-menu > .royal-shell { padding-left: max(20px, calc((100vw - 520px) / 2)); padding-right: max(20px, calc((100vw - 520px) / 2)); }
+}
+
+/* v19.2.6: bilingual help center */
+.gotix-help-card{background:linear-gradient(155deg,#1d3557,#0b1931);border:1px solid #c59b55;color:#f7e9d1;max-height:88dvh;display:flex;flex-direction:column}
+.gotix-help-close{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #b18a50;color:#f7d48f;background:#ffffff12}
+.gotix-help-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:14px}
+.gotix-help-tabs button{border:1px solid #b18a5066;border-radius:10px;padding:10px 3px;font-size:11px;font-weight:700;color:#d7dce7;background:#ffffff0a}
+.gotix-help-tabs button.active{background:#cda45f;color:#12243e;border-color:#f7d58f}
+.gotix-help-content{overflow-y:auto;min-height:120px;line-height:1.8;font-size:13px;color:#e5e9f2;padding:5px 3px 8px}
+.gotix-help-content h3{font-weight:800;color:#f4cf87;font-size:16px;margin-bottom:10px}
+.gotix-help-content p{margin:0 0 12px}
+.gotix-help-content b{color:#f7d58f}
+
+
+/* Portrait gameplay layout. Keep board artwork and board coordinates proportional. */
+@media (orientation: portrait) and (max-width: 720px) {
+    #app-body {
+        padding-inline: 8px;
+    }
+    #board-box.board-container {
+        width: min(100%, 500px, max(240px, calc((100dvh - 146px) / 1.1)));
+        padding: 3px;
+    }
+}
+
+/* Share spare portrait height around the board, with the local player near the bottom. */
+@media (orientation: portrait) and (max-width: 720px) {
+    #app-body {
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    #board-box.board-container {
+        margin-block: auto !important;
+    }
+}
+/* Use more portrait height for the 37-point board and preserve the bottom controls. */
+@media (orientation: portrait) and (max-width: 720px) {
+    #app-body { padding-inline: 4px; }
+    #board-box.board-container {
+        width: min(100%, 500px);
+        height: clamp(290px, calc(100dvh - 153px), 720px);
+        max-height: calc(min(100vw - 8px, 500px) * 1.62);
+        aspect-ratio: auto;
+        padding: 2px;
+    }
+}
+
+@media (orientation: portrait) and (max-height: 650px) and (max-width: 720px) {
+    #board-box.board-container {
+        height: clamp(250px, calc(100dvh - 181px), 720px);
+    }
+}
+
+/* Put each player's status inside the board frame without covering any board nodes. */
+#board-box.board-container {
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px;
+}
+#board-box .gotix-board-surface {
+    position: relative;
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+}
+#board-box .gotix-player-slot {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 !important;
+}
+#board-box #gotix-opponent-slot { align-self: flex-start; }
+#board-box #gotix-self-slot { align-self: flex-end; }
+#board-box .gotix-player-slot > div { min-height: 31px !important; }
+#board-box :is(#count-p1, #count-p2) { order: -1; }
+#board-box .gotix-meta { order: 1; }
+
+/* The open match menu must paint above the board's isolated effects layer. */
+#app-body > header:has(#btn-game-more[aria-expanded="true"]) { z-index: 45; }
+#modal-settings { z-index: 70; }
+
+@media (orientation: portrait) and (max-width: 720px) {
+    #board-box.board-container {
+        height: clamp(330px, calc(100dvh - 90px), 790px);
+        max-height: calc(min(100vw - 8px, 500px) * 1.62 + 70px);
+    }
+}
+@media (orientation: portrait) and (max-height: 650px) and (max-width: 720px) {
+    #board-box.board-container { height: clamp(315px, calc(100dvh - 115px), 790px); }
+}
+
+

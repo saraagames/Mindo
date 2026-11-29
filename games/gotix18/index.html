@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html data-tablet-game="gotix18" lang="en" class="h-full">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" type="image/png" href="../../icons/mindo.png">
+    <link rel="apple-touch-icon" href="../../icons/mindo.png">
+    <title>Mindo: 18 Goti - Traditional Indian Board Game</title>
+    
+    
+    <!-- FontAwesome Icons -->
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <link rel="stylesheet" href="css/offline-utilities.css">
+<link rel="stylesheet" href="css/offline-fonts.css">
+<link rel="stylesheet" href="css/offline-icons.css">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/platform-integration.css">
+
+<script src="../../shared/profile.js"></script>  <link rel="stylesheet" href="../../css/match-welcome.css">
+  <script defer src="../../js/match-welcome.js" data-game="gotix18"></script>
+<link rel="stylesheet" href="../../css/mindo-wordmark.css"><script src="../../js/mindo-language.js"></script><style>.mindo-game-wordmark{display:block;width:clamp(120px,43vw,210px);height:clamp(50px,16vw,82px);object-fit:contain;margin-inline:auto}.mindo-game-compact{display:none}body:has(#match:not([hidden])) .mindo-game-wordmark{display:none}body:has(#match:not([hidden])) .mindo-game-compact{display:inline-flex;align-items:center;gap:5px}</style><link rel="stylesheet" href="../../css/tablet-layout.css">
+</head>
+<body id="app-body" class="bg-slate-100 text-slate-800 flex flex-col justify-between items-center min-h-screen p-2 sm:p-4 overflow-x-hidden">
+    <!-- FLOATING CHAT NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm pointer-events-none space-y-2"></div>
+
+    <!-- FIRST RUN ONBOARDING -->
+    <section id="onboarding" class="fixed inset-0 z-[100] hidden bg-slate-950/95 flex items-center justify-center p-4" aria-label="Welcome to Mindo: 18 Goti">
+      <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4 max-h-[95dvh] overflow-y-auto">
+        <h2 class="font-yatra text-2xl text-amber-700">Mindo: 18 Goti</h2>
+        <div id="onboard-tutorial" class="hidden space-y-3">
+          <h3 id="onboard-tutorial-title" class="font-bold text-lg">How to Play?</h3>
+          <p id="onboard-tutorial-progress" class="text-xs text-slate-500"></p>
+          <p id="onboard-tutorial-content" class="text-sm text-slate-700 min-h-24 leading-relaxed"></p>
+          <button id="onboard-tutorial-next" class="w-full rounded-xl bg-amber-600 text-white p-3 font-bold">Next / Next</button>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ROYAL DARK HOME — IDs preserved for existing game handlers -->
+    <div id="modal-start-menu" class="royal-home fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5">
+      <div class="royal-shell w-full max-w-md relative">
+        <header class="royal-topbar gotix-unified-topbar">
+          <a class="gotix-back-home" href="../../index.html" aria-label="Mindo Home" title="Mindo Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M6 10v10h12V10m-8 10v-6h4v6"/></svg></a>
+          <h1 class="mindo-game-heading"><img class="mindo-game-wordmark" src="../../icons/game-wordmarks/goti.webp" alt="Mindo 18 Goti"><span class="mindo-game-compact"><img class="mindo-game-mark" src="../../icons/mindo-wordmark-compact.png" alt="Mindo"> <span>18 Goti</span></span></h1>
+          <button id="btn-home-settings" type="button" aria-label="Settings" title="Settings" class="gotix-home-settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+          <span id="txt-menu-player" class="gotix-hidden-legacy"></span>
+          <span id="txt-menu-points" class="gotix-hidden-legacy"></span>
+        </header>
+
+        <div class="royal-logo-wrap goti-lobby-art"><img src="../../assets/game-art/18-goti-welcome.png" alt="18 Goti board with silver and gold pawns"></div>
+
+        <div class="royal-mode-stack">
+          <div class="royal-mode-grid">
+            <div class="royal-ai-panel">
+              <button id="btn-start-ai" type="button" class="royal-secondary royal-action">
+                <i class="fa-solid fa-robot royal-secondary-icon" aria-hidden="true"></i>
+                <strong data-i18n="vsComputer">Vs Computer</strong>
+              </button>
+            </div>
+            <button id="btn-start-pvp" type="button" class="royal-secondary royal-action">
+              <i class="fa-solid fa-users royal-secondary-icon" aria-hidden="true"></i>
+              <strong data-i18n="twoPlayersOffline">Pass &amp; Play</strong>
+            </button>
+            <button id="btn-home-help" type="button" class="royal-secondary royal-action">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M2 4c5 0 7 0 10 2 3-2 5-2 10-2v15c-5 0-7 0-10 2-3-2-5-2-10-2z"/></svg>
+              <strong>How to Play</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="royal-footer">
+          <button id="btn-menu-profile" class="gotix-unified-account" type="button" aria-label="Manage local profile" title="Local profile">Profile</button>
+          <p id="txt-menu-subtitle" class="gotix-hidden-legacy">Choose a mode to start playing.</p>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- v19.2.6: independent home Help Center; does not alter existing rules modal -->
+    <section id="modal-help-center" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/85 p-3" role="dialog" aria-modal="true" aria-labelledby="gotix-help-title">
+      <div class="gotix-help-card w-full max-w-md rounded-3xl p-5 shadow-2xl">
+        <div class="flex justify-between items-center gap-3 mb-4"><h2 id="gotix-help-title" class="text-xl font-bold text-amber-300">Help Center</h2><button id="btn-close-help-center" type="button" aria-label="Close Help" class="gotix-help-close"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="gotix-help-tabs" role="tablist" aria-label="Help sections">
+          <button type="button" data-help-tab="how" class="active" role="tab" aria-selected="true">How to Play</button>
+          <button type="button" data-help-tab="game" role="tab" aria-selected="false">About Game</button>
+          <button type="button" data-help-tab="developer" role="tab" aria-selected="false">Developer</button>
+        </div>
+        <div id="gotix-help-content" class="gotix-help-content" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Step 3: Difficulty selection appears only after choosing Vs Computer -->
+    <div id="modal-difficulty" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
+      <div class="gotix-difficulty-card w-full max-w-sm rounded-3xl border border-amber-400 p-5 shadow-2xl">
+        <h2 id="difficulty-title" class="text-center text-xl font-bold text-amber-300">Select Difficulty</h2>
+        <p id="difficulty-description" class="text-center text-sm text-slate-200 mt-1 mb-4">Choose your computer opponent</p>
+        <div id="start-diff-selector" class="grid gap-2">
+          <button data-diff="easy" class="btn-diff-choice" type="button">🟢 <span data-difficulty-label="easy">Easy</span></button>
+          <button data-diff="medium" class="btn-diff-choice" type="button">🟡 <span data-difficulty-label="medium">Medium</span></button>
+          <button data-diff="hard" class="btn-diff-choice" type="button">🔴 <span data-difficulty-label="hard">Hard</span></button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <button id="btn-difficulty-cancel" type="button" class="rounded-xl bg-slate-700 py-3 text-white font-bold">Cancel</button>
+          <button id="btn-difficulty-start" type="button" class="rounded-xl bg-amber-500 py-3 text-slate-950 font-bold">Start Game</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="w-full max-w-lg flex justify-between items-center px-3 py-2 bg-white border border-slate-200 rounded-2xl shadow-md backdrop-blur-md mb-1.5">
+        <div class="flex items-center gap-2">
+            <img class="mindo-compact-mark" src="../../icons/mindo-wordmark-compact.png" alt="Mindo"><h1 id="txt-app-title" class="hidden" aria-hidden="true">Mindo: 18 Goti</h1>
+        </div>
+        <div class="flex items-center gap-1">
+            <button id="btn-toggle-piece-style" title="Toggle 3D Pieces" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-chess-pawn text-xs"></i>
+            </button>
+            <button id="btn-bgm" title="Background Music" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-music text-xs opacity-50"></i>
+            </button>
+            <button id="btn-sound" title="Sound Effects" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+            <button id="btn-game-more" type="button" aria-label="More game options" aria-expanded="false" title="More options" class="w-8 h-8 rounded-xl bg-slate-100 border border-amber-300 flex items-center justify-center text-amber-800"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            <div id="gotix-more-options" class="gotix-more-options hidden">
+            <button id="btn-user-profile" title="Player Stats" class="w-8 h-8 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-700 hover:bg-amber-100 transition active-press relative">
+                <i class="fa-solid fa-user-gear text-xs"></i>
+            </button>
+            <button id="btn-settings" title="Settings" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-gear text-xs"></i>
+            </button>
+            <button id="btn-rules" title="Rules" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-circle-question text-xs"></i>
+            </button>
+            <button id="btn-log" title="Move Log" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+            </button>
+            </div>
+            <button id="btn-exit-game" title="Back to Home" aria-label="Back to Home" class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition active-press">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7m-7-7h14"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Compact match HUD: opponent above the actual canvas, local player below. -->
+    
+    <main id="board-box" class="board-container bg-white border-2 border-amber-300 rounded-3xl p-2 shadow-xl relative overflow-hidden royal-game-board">
+<div id="gotix-opponent-slot" class="gotix-player-slot w-full max-w-lg">        <div id="card-p2" class="bg-white border-2 border-sky-300 p-2 rounded-2xl flex justify-between items-center transition opacity-60 shadow-sm">
+            <div class="flex items-center gap-1.5">
+                <div class="w-3.5 h-3.5 rounded-full bg-sky-500 border border-sky-300 shadow"></div>
+                <div>
+                    <span id="lbl-p2-name" class="block text-xs font-bold text-slate-800 truncate max-w-[90px]">Computer</span>
+                    <span id="lost-p2" class="hidden text-[9px] text-slate-500">(Captured: 0)</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <span id="badge-p2" class="hidden px-1.5 py-0.5 rounded text-[9px] bg-sky-100 border border-sky-300 text-sky-700 font-bold" data-i18n="turnBadge">चाल</span>
+                <span id="gotix-meta-p2" class="gotix-meta hidden"><span id="gotix-net-p2" class="gotix-net" title="Connection not verified">●</span><span class="gotix-timeouts" title="Timeouts">⏱ <b id="gotix-to-p2">0/3</b></span><span id="gotix-clock-p2" class="gotix-clock hidden">02:00</span></span><span id="count-p2" class="font-teko text-2xl font-bold text-sky-600 leading-none">18</span>
+            </div>
+        </div>
+</div>
+<div class="gotix-board-surface">
+        <canvas id="gameCanvas"></canvas>
+        <div id="floating-effects-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        <div id="gotix-turn-alert" class="gotix-turn-banner" role="status" aria-live="polite"></div>
+    </div>
+<div id="gotix-self-slot" class="gotix-player-slot w-full max-w-lg">        <div id="card-p1" class="bg-white border-2 border-red-500 p-2 rounded-2xl flex justify-between items-center transition shadow-sm">
+            <div class="flex items-center gap-1.5">
+                <div class="w-3.5 h-3.5 rounded-full bg-red-500 border border-red-300 shadow"></div>
+                <div>
+                    <span id="lbl-p1-name" class="block text-xs font-bold text-slate-800 truncate max-w-[90px]">आप (You)</span>
+                    <span id="lost-p1" class="hidden text-[9px] text-slate-500">(Captured: 0)</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <span id="badge-p1" class="px-1.5 py-0.5 rounded text-[9px] bg-red-100 border border-red-300 text-red-700 font-bold" data-i18n="turnBadge">चाल</span>
+                <span id="gotix-meta-p1" class="gotix-meta hidden"><span id="gotix-net-p1" class="gotix-net" title="Connection not verified">●</span><span class="gotix-timeouts" title="Timeouts">⏱ <b id="gotix-to-p1">0/3</b></span><span id="gotix-clock-p1" class="gotix-clock hidden">02:00</span></span><span id="count-p1" class="font-teko text-2xl font-bold text-red-600 leading-none">18</span>
+            </div>
+        </div>
+
+</div>
+</main>
+    <div class="gotix-warning-row hidden"><span id="gotix-timeout-count"></span><strong id="gotix-countdown-warning" class="hidden" aria-live="off"></strong></div>
+    <div id="gotix-scoreboard" class="hidden" aria-hidden="true"></div>
+    <!-- User Profile & Statistics Dashboard Modal -->
+    <div id="modal-profile" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-3xl max-w-md w-full p-5 text-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-3">
+                <h2 class="font-yatra text-xl text-amber-700 flex items-center gap-2">
+                    <i class="fa-solid fa-id-card"></i> <span id="lbl-username">Guest</span>
+                </h2>
+                <button id="btn-close-profile" class="text-slate-500 hover:text-slate-800 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Local player profile -->
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700" data-i18n="nicknameLabel">Nickname:</label>
+                    <div class="flex gap-2">
+                        <input id="input-username" type="text" maxlength="14" placeholder="Enter nickname..." class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 text-sm focus:outline-none focus:border-amber-500 font-semibold" />
+                        <button id="btn-save-profile" class="px-4 py-2 bg-amber-600 text-white font-bold rounded-xl shadow border border-amber-500 hover:bg-amber-500 active-press text-xs" data-i18n="saveProfileBtn">
+                            Save Name
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Native Android Google Sign-In -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2">
+                    
+                    
+                    
+                    <p id="google-player-id" class="text-[10px] text-slate-500 break-all"></p>
+                </div>
+
+                <!-- Statistics Data Dashboard -->
+                <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-900" data-i18n="statsLabel"><i class="fa-solid fa-chart-pie mr-1"></i>Player Stats:</span>
+                        <span id="stat-winrate" class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">Win Rate: 0%</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-sm">
+                            <span class="block text-[10px] text-slate-500 font-semibold" data-i18n="statPlayed">Match Played</span>
+                            <span id="stat-played" class="font-teko text-2xl font-bold text-slate-800 leading-none">0</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-emerald-100 shadow-sm">
+                            <span class="block text-[10px] text-emerald-600 font-semibold" data-i18n="statWins">Win</span>
+                            <span id="stat-wins" class="font-teko text-2xl font-bold text-emerald-700 leading-none">0</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-red-100 shadow-sm">
+                            <span class="block text-[10px] text-red-600 font-semibold" data-i18n="statLosses">Loss</span>
+                            <span id="stat-losses" class="font-teko text-2xl font-bold text-red-700 leading-none">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Challenge & Reward Dashboard Teaser -->
+                <div class="bg-gradient-to-r from-purple-900 to-indigo-900 text-white p-3.5 rounded-2xl shadow-md space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-purple-200 flex items-center gap-1.5"><i class="fa-solid fa-trophy text-amber-400"></i> Challenges & Rewards</span>
+                        <span class="text-[9px] bg-purple-700/80 px-2 py-0.5 rounded-full text-purple-100 font-semibold">Rank #1</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/10">
+                            <span class="block text-[10px] text-purple-200">Total Coins 🪙</span>
+                            <span id="stat-coins" class="font-teko text-2xl font-bold text-amber-300 leading-none">100</span>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/10">
+                            <span class="block text-[10px] text-purple-200">Level / XP ⭐</span>
+                            <span id="stat-xp" class="font-teko text-2xl font-bold text-sky-300 leading-none">Lvl 1</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-purple-300 text-center pt-1" data-i18n="challengeTeaser">जीत हासिल करके और कॉइन्स कमाएं। जल्द आ रहे हैं दैनिक चैलेंजेस और रिवॉर्ड्स!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+
+    <!-- Controls & Action Status Bar -->
+    <footer class="w-full max-w-lg mt-1.5 flex flex-col items-center gap-2">
+        <div class="w-full flex items-center justify-between gap-2">
+            <button id="btn-undo" title="Undo Move" class="px-3 py-2 bg-white border border-slate-300 text-slate-700 rounded-xl font-semibold text-xs flex items-center gap-1.5 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition active-press shadow-sm">
+                <i class="fa-solid fa-rotate-left"></i> <span id="txt-btn-undo">Undo</span>
+            </button>
+
+            <div id="status-message" class="flex-1 py-2 px-3 bg-white border border-slate-200 rounded-xl text-center text-slate-800 text-xs font-semibold shadow-sm truncate">
+                Play Now
+            </div>
+
+            <button id="btn-finish-multi" title="End Multi-Capture Turn" class="hidden px-3 py-2 bg-emerald-600 border border-emerald-500 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 hover:bg-emerald-500 transition active-press shadow">
+                <i class="fa-solid fa-check"></i> <span id="txt-btn-finish">End the turn</span>
+            </button>
+
+            <button id="btn-reset" title="Restart Game" class="hidden px-3 py-2 bg-amber-600 border border-amber-500 text-white rounded-xl font-semibold text-xs flex items-center gap-1.5 hover:bg-amber-500 transition active-press shadow">
+                <i class="fa-solid fa-arrows-rotate"></i> <span id="txt-btn-restart">New Game</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Move History Log Modal -->
+    <div id="modal-log" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-3xl max-w-xs w-full p-4 text-slate-800 shadow-2xl relative max-h-[75vh] flex flex-col">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-200 mb-2">
+                <h2 id="txt-log-title" class="font-yatra text-xl text-amber-700"><i class="fa-solid fa-clock-rotate-left mr-1"></i> <span data-i18n="moveLogTitle">Moves History (Move Log)</span></h2>
+                <button id="btn-close-log" class="text-slate-500 hover:text-slate-800 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="log-list" class="space-y-1.5 overflow-y-auto pr-1 flex-1 text-xs font-mono">
+                <p class="text-slate-400 text-center py-4" data-i18n="noMovesYet">No Moves</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-3xl max-w-md w-full p-5 text-slate-800 shadow-2xl relative max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-3">
+                <h2 id="txt-settings-title" class="font-yatra text-2xl text-amber-700" data-i18n="settingsTitle">Settings</h2>
+                <button id="btn-close-settings" class="text-slate-500 hover:text-slate-800 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-4 overflow-y-auto pr-1 flex-1 text-xs sm:text-sm">
+                
+                <div class="rounded-xl border border-amber-400/50 bg-slate-900 text-amber-100 p-3 space-y-3">
+                    <div class="font-bold text-amber-300">♫ Royal Sound Pack</div>
+                    <label class="block">Home Music Volume <input id="gotix-music-volume" type="range" min="0" max="100" value="25" class="w-full accent-amber-500"></label>
+                    <label class="block"><input id="gotix-turn-speech" type="checkbox" checked> Spoken turn alert</label><label class="block">Move / Capture / Victory Volume <input id="gotix-sfx-volume" type="range" min="0" max="100" value="60" class="w-full accent-amber-500"></label>
+                    <p class="text-xs text-slate-300">Music: top bar ♫ · Effects: speaker icon · Saved automatically</p>
+                </div>
+
+                <div>
+                    <label id="lbl-mode" class="block font-bold text-slate-700 mb-1.5" data-i18n="gameModeLabel">Game Mode</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="opt-mode-pvp" class="py-2 px-3 rounded-xl border border-amber-600 bg-amber-600 text-white font-semibold text-center transition">
+                            <i class="fa-solid fa-users mr-1"></i> 2 Players (Local)
+                        </button>
+                        <button id="opt-mode-ai" class="py-2 px-3 rounded-xl border border-slate-300 bg-slate-100 text-slate-700 font-semibold text-center hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-robot mr-1"></i> Vs Computer AI
+                        </button>
+                    </div>
+                </div>
+
+                <div id="box-ai-speed">
+                    <label for="select-ai-speed" class="block font-bold text-slate-700 mb-1.5" data-i18n="select-ai-speed">Speed</label>
+                    <select id="select-ai-speed" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:border-amber-500">
+                        <option value="300">Fast — 300ms</option>
+                        <option value="700" selected>Normal — 700ms (Default)</option>
+                        <option value="1200">Relaxed — 1200ms</option>
+                    </select>
+                </div>
+
+                <div id="box-ai-diff" class="hidden">
+                    <label id="lbl-ai-diff" class="block font-bold text-slate-700 mb-1.5" data-i18n="aiDiffLabel">AI Difficulty</label>
+                    <select id="select-ai-diff" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:border-amber-500">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label id="lbl-board-theme" class="block font-bold text-slate-700 mb-1.5" data-i18n="boardThemeLabel">बोर्ड थीम (Board Theme)</label>
+                    <select id="select-board-theme" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:border-amber-500">
+                        <option value="wooden">Wooden </option>
+                        <option value="royal" selected>Royal Navy &amp; Gold</option>
+                        <option value="classic">Classic</option>
+                        <option value="dark">Dark Slate</option>
+                        <option value="ivory">Ivory Parchment</option>
+                        <option value="nature">Forest Moss</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label id="lbl-piece-colors" class="block font-bold text-slate-700 mb-1.5" data-i18n="pieceColorsLabel">Piece Colors</label>
+                    <select id="select-piece-theme" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:border-amber-500">
+                        <option value="red_black">Red & Blue</option>
+                        <option value="gold_silver">Gold & Silver</option>
+                        <option value="crimson_teal">Crimson & Teal</option>
+                        <option value="emerald_obsidian">Emerald & Indigo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5" data-i18n="pieceStyleLabel">Piece View Style</label>
+                    <select id="select-piece-style" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:outline-none focus:border-amber-500">
+                        <option value="vertical">Vertical Chess Style</option>
+                        <option value="sphere">Top-Down 3D Sphere</option>
+                    </select>
+                </div>
+            </div>
+
+            
+
+            <button id="btn-save-settings" class="mt-4 w-full py-2.5 bg-gradient-to-r from-amber-600 to-amber-800 text-white font-bold rounded-xl shadow-md border border-amber-500 active-press" data-i18n="applySettingsBtn">
+                Apply Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div id="modal-rules" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 rounded-3xl max-w-md w-full p-6 text-slate-800 shadow-2xl relative max-h-[85vh] flex flex-col">
+            <button id="btn-close-rules" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="txt-rules-title" class="font-yatra text-2xl text-amber-700 mb-3 border-b border-slate-200 pb-2">Mindo: 18 Goti - Rules</h2>
+            <div id="txt-rules-content" class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed overflow-y-auto pr-1 flex-1"></div>
+            <button id="btn-understand" class="mt-4 w-full py-2.5 bg-gradient-to-r from-amber-600 to-amber-800 text-white font-bold rounded-xl shadow active-press" data-i18n="gotItBtn">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <!-- Customized Win/Loss Modal Screen -->
+    <div id="modal-win" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div id="win-card-box" class="bg-white border-2 border-amber-500 rounded-3xl max-w-sm w-full p-6 text-center text-slate-800 shadow-2xl relative overflow-hidden animate-fade-in">
+            <div id="win-icon-wrapper" class="w-16 h-16 mx-auto mb-3 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-amber-600 text-3xl">
+                <i id="win-icon" class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 id="win-title" class="font-yatra text-3xl text-amber-700 mb-1">Congratulations !!!</h2>
+            <p id="win-subtitle" class="text-xs sm:text-sm text-slate-600 mb-5">Player 1 Win!</p>
+            
+            <p id="gotix-result-details" class="text-xs text-slate-600 mb-4 leading-relaxed" aria-live="polite"></p>
+            <div class="grid grid-cols-2 gap-3">
+                <button id="btn-win-home" class="py-3 bg-slate-100 border border-slate-300 text-slate-700 font-bold rounded-xl shadow-sm hover:bg-slate-200 active-press text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7m-7-7h14"/></svg> <span data-i18n="homeBtn">Home</span>
+                </button>
+                <button id="btn-play-again" class="py-3 bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold rounded-xl shadow-lg active-press text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right text-xs"></i> <span data-i18n="newGameBtn">New Game</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
