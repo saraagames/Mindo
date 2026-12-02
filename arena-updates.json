@@ -1,0 +1,24 @@
+{
+  "messages": [
+  {
+      "en": "👋 Hello, {name} what will you play today?",
+      "hi": "👋 {name}, आज कौन-सा खेल खेलेंगे?"
+    }, 
+    {
+      "en": "♞ Mindo Chess • Spot the opening. One clever move can turn the game around.",
+      "hi": "♞ Mindo शतरंज • मौका पहचानिए। एक सही चाल पूरी बाज़ी पलट सकती है।"
+    },
+    {
+      "en": "⚔️ Mindo 18 Goti • Block their path. Set a trap. Make every move count.",
+      "hi": "⚔️ Mindo 18 गोटी • रास्ता रोकिए, जाल बिछाइए। हर चाल मायने रखती है।"
+    },
+    {
+      "en": "🎲 Mindo Ludo • Roll the dice! Who’ll get all four tokens home first?",
+      "hi": "🎲 Mindo लूडो • पासा घुमाइए! कौन पहले अपनी चारों गोटियाँ घर पहुँचाएगा?"
+    },
+    {
+      "en": "🐍 Mindo Saanp Seedhi • Up a ladder or down a snake? Roll to find out!",
+      "hi": "🐍 Mindo साँप-सीढ़ी • सीढ़ी से ऊपर या साँप से नीचे? पासा घुमाकर देखिए!"
+    }
+  ]
+}
